@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini Quiz App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .quiz-container {
+            background: white;
+            padding: 25px;
+            width: 350px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #0002;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2563eb;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 6px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        #result {
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+    <h2>JavaScript Quiz</h2>
+
+    <h3 id="question">Question appears here</h3>
+
+    <div id="options"></div>
+
+    <button id="nextBtn" onclick="nextQuestion()">
+        Next Question
+    </button>
+
+    <p id="result"></p>
+</div>
+
+<script>
+
+const quiz = [
+    {
+        question: "Which keyword declares a variable?",
+        options: ["print", "let", "display", "echo"],
+        answer: "let"
+    },
+    {
+        question: "Which symbol is used for comments?",
+        options: ["//", "<!--", "**", "##"],
+        answer: "//"
+    },
+    {
+        question: "Which method displays output in the console?",
+        options: ["console.log()", "print()", "show()", "output()"],
+        answer: "console.log()"
+    },
+    {
+        question: "Which data type represents true or false?",
+        options: ["String", "Number", "Boolean", "Array"],
+        answer: "Boolean"
+    },
+    {
+        question: "Which operator checks strict equality?",
+        options: ["=", "==", "===", "!="],
+        answer: "==="
+    }
+];
+
+let currentQuestion = 0;
+let score = 0;
+let selectedAnswer = null;
+
+function loadQuestion() {
+
+    selectedAnswer = null;
+
+    const q = quiz[currentQuestion];
+
+    document.getElementById("question").textContent =
+        (currentQuestion + 1) + ". " + q.question;
+
+    const optionsDiv = document.getElementById("options");
+
+    optionsDiv.innerHTML = "";
+
+    q.options.forEach(option => {
+
+        const button = document.createElement("button");
+
+        button.textContent = option;
+
+        button.onclick = function() {
+
+            selectedAnswer = option;
+
+        };
+
+        optionsDiv.appendChild(button);
+
+    });
+
+}
+
+function nextQuestion() {
+
+    if (selectedAnswer === null) {
+        alert("Please select an answer!");
+        return;
+    }
+
+    if (selectedAnswer === quiz[currentQuestion].answer) {
+        score++;
+    }
+
+    currentQuestion++;
+
+    if (currentQuestion < quiz.length) {
+
+        loadQuestion();
+
+    } else {
+
+        showResult();
+
+    }
+
+}
+
+function showResult() {
+
+    document.getElementById("question").textContent =
+        "Quiz Completed!";
+
+    document.getElementById("options").innerHTML = "";
+
+    document.getElementById("nextBtn").style.display = "none";
+
+    document.getElementById("result").innerHTML =
+        "Your Score: " + score + " / " + quiz.length +
+        "<br>Percentage: " +
+        ((score / quiz.length) * 100) + "%";
+
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
