@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stopwatch Pro</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #101827;
+            color: white;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 450px;
+            padding: 30px;
+            background: #1e293b;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px #0005;
+        }
+
+        h1 {
+            color: #38bdf8;
+            margin-bottom: 30px;
+        }
+
+        #display {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 30px 0;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            flex: 1;
+            padding: 13px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        #startBtn {
+            background: #22c55e;
+        }
+
+        #pauseBtn {
+            background: #facc15;
+        }
+
+        #resetBtn {
+            background: #ef4444;
+            color: white;
+        }
+
+        #lapBtn {
+            background: #38bdf8;
+        }
+
+        #laps {
+            margin-top: 25px;
+            text-align: left;
+        }
+
+        .lap {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px;
+            border-bottom: 1px solid #334155;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>STOPWATCH</h1>
+
+    <div id="display">00:00:00.00</div>
+
+    <div class="buttons">
+        <button id="startBtn">Start</button>
+        <button id="pauseBtn">Pause</button>
+        <button id="resetBtn">Reset</button>
+        <button id="lapBtn">Lap</button>
+    </div>
+
+    <div id="laps">
+        <h3>Lap History</h3>
+    </div>
+
+</div>
+
+<script>
+let startTime = 0;
+let elapsedTime = 0;
+let timerInterval = null;
+
+let display = document.getElementById("display");
+let startBtn = document.getElementById("startBtn");
+let pauseBtn = document.getElementById("pauseBtn");
+let resetBtn = document.getElementById("resetBtn");
+let lapBtn = document.getElementById("lapBtn");
+let lapsContainer = document.getElementById("laps");
+
+function updateDisplay(){
+    let time = elapsedTime;
+    let hours = Math.floor(time / 3600000);
+    let minutes = Math.floor((time % 3600000) / 60000);
+    let seconds = Math.floor((time % 60000) / 1000);
+    let milliseconds = Math.floor((time % 1000) / 10);
+
+    display.textContent = 
+        `${hours.toString().padStart(2, '0')}:` +
+        `${minutes.toString().padStart(2, '0')}:` +
+        `${seconds.toString().padStart(2, '0')}.` +
+        `${milliseconds.toString().padStart(2, '0')}`;
+}
+</script>
+
+</body>
+</html>
