@@ -116,6 +116,8 @@
 let startTime = 0;
 let elapsedTime = 0;
 let timerInterval = null;
+let lapCount = 0;
+let previousLapTime = 0;
 
 let display = document.getElementById("display");
 let startBtn = document.getElementById("startBtn");
@@ -123,6 +125,8 @@ let pauseBtn = document.getElementById("pauseBtn");
 let resetBtn = document.getElementById("resetBtn");
 let lapBtn = document.getElementById("lapBtn");
 let lapsContainer = document.getElementById("laps");
+let lapHistory = [];
+let lapTimes = [];
 
 function updateDisplay(){
     let time = elapsedTime;
@@ -137,6 +141,44 @@ function updateDisplay(){
         `${seconds.toString().padStart(2, '0')}.` +
         `${milliseconds.toString().padStart(2, '0')}`;
 }
+
+startBtn.addEventListener("click", () => {
+    if (!timerInterval) {
+        startTime = Date.now() - elapsedTime;
+        timerInterval = setInterval(() => {
+            elapsedTime = Date.now() - startTime;
+            updateDisplay();
+        }, 10);
+    }
+});
+
+pauseBtn.addEventListener("click", () => {
+    if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+    }
+});
+
+resetBtn.addEventListener("click", () => {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    elapsedTime = 0;
+    updateDisplay();
+    lapsContainer.innerHTML = "<h3>Lap History</h3>";
+});
+
+lapBtn.addEventListener("click", () => {
+    if (elapsedTime > 0) {
+        let lapTime = display.textContent;
+        let lapElement = document.createElement("div");
+        lapElement.classList.add("lap");
+        lapElement.textContent = `Lap: ${lapTime}`;
+        lapsContainer.appendChild(lapElement);
+    }
+});
+
+
+
 </script>
 
 </body>
